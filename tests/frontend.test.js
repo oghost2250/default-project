@@ -19,6 +19,7 @@ test('frontend: keeps API wiring hooks and exact fallback strings', () => {
   assert.match(html, /js\/backend\.js/);
   assert.match(js, /No upcoming events — check back soon\./);
   assert.match(js, /\[OK\] request received — check your email/);
+  assert.match(js, /\[ERR\] unable to reach the server — try again/);
   assert.match(js, /event-day/);
   assert.match(js, /event-month/);
   assert.match(js, /event-badge/);

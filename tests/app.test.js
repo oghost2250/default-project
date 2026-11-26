@@ -69,6 +69,57 @@ test('static: GET /css/style.css is served', async (t) => {
   assert.match(res.text, /\.event-badge/);
 });
 
+test('static: GET /js/backend.js is served', async (t) => {
+  const { request } = await setup(t);
+
+  const res = await request.get('/js/backend.js').expect(200);
+
+  assert.match(res.text, /No upcoming events — check back soon\./);
+});
+
+test('api: malformed JSON on /api/join returns 400', async (t) => {
+  const { request } = await setup(t);
+
+  const res = await request
+    .post('/api/join')
+    .set('Content-Type', 'application/json')
+    .send('{"name":')
+    .expect(400);
+
+  assert.equal(typeof res.body.error, 'string');
+});
+
+test('api: malformed JSON on /api/events returns 400', async (t) => {
+  const { request } = await setup(t);
+  setEnv(t, 'ADMIN_TOKEN', 'secret');
+
+  const res = await request
+    .post('/api/events')
+    .set('Content-Type', 'application/json')
+    .set('x-admin-token', 'secret')
+    .send('{"title":')
+    .expect(400);
+
+  assert.equal(typeof res.body.error, 'string');
+});
+
+test('api: oversized JSON returns 413', async (t) => {
+  const { request } = await setup(t);
+  const payload = JSON.stringify({
+    name: 'Ada',
+    email: 'ada@example.com',
+    discord: 'x'.repeat(20000)
+  });
+
+  const res = await request
+    .post('/api/join')
+    .set('Content-Type', 'application/json')
+    .send(payload)
+    .expect(413);
+
+  assert.equal(typeof res.body.error, 'string');
+});
+
 test('static: unknown API paths return JSON 404', async (t) => {
   const { request } = await setup(t);
 

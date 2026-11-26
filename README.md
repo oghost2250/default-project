@@ -76,7 +76,7 @@ project (Project Settings → Environment Variables). Changing them requires a r
 | Variable | Default | Description |
 | --- | --- | --- |
 | `ADMIN_TOKEN` | — | Required for `POST`/`PUT`/`DELETE /api/events`; sent in `x-admin-token` |
-| `DISCORD_INVITE_URL` | `#` | Public Discord invite URL used by the hero button |
+| `DISCORD_INVITE_URL` | `#` | Public Discord invite URL used by the Join the Discord button in the join section |
 | `CLUB_CONTACT_EMAIL` | `root.club@example.com` | Public contact email used in the join section and footer |
 | `TURSO_DATABASE_URL` | — | Turso `libsql://` database URL; when absent, local `data/root-club.db` is used |
 | `TURSO_AUTH_TOKEN` | — | Turso auth token; set alongside `TURSO_DATABASE_URL` |
@@ -98,7 +98,8 @@ project (Project Settings → Environment Variables). Changing them requires a r
 
 2. In Vercel, set the project root directory to `root-club-site` if the repository root is the
    parent folder. Add the five environment variables above to Production (and Preview if you
-   want preview deployments to use Turso). Do not set a local `file:` database URL on Vercel.
+   want preview deployments to use Turso). Do not set a local `file:` database URL on Vercel:
+   the API function fails fast if `TURSO_DATABASE_URL` is missing on Vercel.
 
 3. Deploy with Git integration or the CLI:
 
