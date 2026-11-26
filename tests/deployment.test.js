@@ -1,0 +1,22 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+
+test('vercel config rewrites API routes to the Express function', () => {
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  assert.equal(config.version, 2);
+  assert.deepEqual(config.builds, [{ src: 'api/index.js', use: '@vercel/node' }]);
+  assert.deepEqual(config.rewrites, [
+    { source: '/api/(.*)', destination: '/api/index.js' }
+  ]);
+});
+
+test('README documents every required env var', () => {
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  for (const name of ['ADMIN_TOKEN', 'DISCORD_INVITE_URL', 'CLUB_CONTACT_EMAIL', 'TURSO_DATABASE_URL', 'TURSO_AUTH_TOKEN']) {
+    assert.match(readme, new RegExp(name));
+  }
+});
