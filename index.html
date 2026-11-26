@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROOT Club | Zewail City</title>
+  <meta name="description" content="ROOT Club — the cybersecurity club of Zewail City. Workshops, CTFs, red/blue team training and learning paths." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ======= PRELOADER ======= -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <pre class="preloader-logo">
+██████╗  ██████╗  ██████╗ ████████╗
+██╔══██╗██╔═══██╗██╔═══██╗╚══██╔══╝
+██████╔╝██║   ██║██║   ██║   ██║
+██╔══██╗██║   ██║██║   ██║   ██║
+██║  ██║╚██████╔╝╚██████╔╝   ██║
+╚═╝  ╚═╝ ╚═════╝  ╚═════╝    ╚═╝</pre>
+      <div class="preloader-bar"><span></span></div>
+      <div class="preloader-status mono">establishing secure connection<span class="dots"></span></div>
+    </div>
+  </div>
+
+  <!-- ======= BACKGROUND LAYERS ======= -->
+  <canvas id="grid-canvas" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ======= NAV ======= -->
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#top">
+      <img src="assets/logo.jpg" alt="ROOT Club logo" class="nav-logo" />
+      <span class="nav-title">ROOT<span class="accent">_</span>CLUB</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#about" class="nav-link"><span class="mono nav-index">01.</span>About</a>
+      <a href="#tracks" class="nav-link"><span class="mono nav-index">02.</span>Tracks</a>
+      <a href="#events" class="nav-link"><span class="mono nav-index">03.</span>Events</a>
+      <a href="#team" class="nav-link"><span class="mono nav-index">04.</span>Team</a>
+      <a href="#join" class="nav-link nav-cta"><span class="mono">[</span> Join us <span class="mono">]</span></a>
+    </nav>
+    <button class="nav-burger" id="nav-burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+
+    <!-- ======= HERO ======= -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <p class="mono hero-tag reveal">// zewail city — cybersecurity club</p>
+          <h1 class="hero-title">
+            <span class="hero-line glitch" data-text="HACK">HACK</span>
+            <span class="hero-line glitch" data-text="THE">THE</span>
+            <span class="hero-line glitch accent" data-text="PLANET">PLANET</span>
+          </h1>
+          <div class="terminal reveal" id="hero-terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="mono terminal-title">root@zewailcity:~</span>
+            </div>
+            <div class="terminal-body mono" id="terminal-body" aria-live="polite"></div>
+          </div>
+          <div class="hero-actions reveal">
+            <a href="#join" class="btn btn-primary"><span class="mono">&gt;_</span> Join the club</a>
+            <a href="#about" class="btn btn-ghost">Explore<span class="btn-arrow">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-right reveal">
+          <div class="logo-frame">
+            <div class="logo-frame-corner tl"></div>
+            <div class="logo-frame-corner tr"></div>
+            <div class="logo-frame-corner bl"></div>
+            <div class="logo-frame-corner br"></div>
+            <img src="assets/logo.jpg" alt="ROOT Club — Zewail City" class="hero-logo" />
+            <div class="logo-scan" aria-hidden="true"></div>
+          </div>
+          <p class="mono logo-caption">target: <span class="accent">root@zewailcity</span> — access granted</p>
+        </div>
+      </div>
+      <div class="hero-scroll mono" aria-hidden="true">scroll ▼</div>
+    </section>
+
+    <!-- ======= MARQUEE ======= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track mono">
+        <span>CTF // WORKSHOPS // RED TEAM // BLUE TEAM // FORENSICS // REVERSE ENGINEERING // WEB EXPLOITATION // OSINT //&nbsp;</span>
+        <span>CTF // WORKSHOPS // RED TEAM // BLUE TEAM // FORENSICS // REVERSE ENGINEERING // WEB EXPLOITATION // OSINT //&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ======= ABOUT ======= -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <p class="mono section-index">01 //</p>
+        <h2 class="section-title">WHO WE ARE</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>ROOT is the cybersecurity club of <span class="accent-strong">Zewail City</span>. We are students who break things legally, defend them properly, and teach each other everything in between.</p>
+          <p>From first-time Linux users to CTF players competing on the national stage, ROOT is where Zewail City students turn curiosity into real security skills.</p>
+          <!-- PLACEHOLDER: replace the numbers below with the club's real stats -->
+          <div class="stats mono">
+            <div class="stat"><span class="stat-num" data-count="120">0</span><span class="stat-label">members</span></div>
+            <div class="stat"><span class="stat-num" data-count="30">0</span><span class="stat-label">workshops</span></div>
+            <div class="stat"><span class="stat-num" data-count="15">0</span><span class="stat-label">CTFs played</span></div>
+          </div>
+        </div>
+        <div class="about-card reveal">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="mono terminal-title">mission.txt</span>
+            </div>
+            <div class="terminal-body mono static">
+              <p><span class="accent">$</span> cat mission.txt</p>
+              <p class="term-out">Build a generation of security<br/>researchers at Zewail City.<br/>Learn by doing. Share everything.<br/>Leave no beginner behind.</p>
+              <p><span class="accent">$</span> <span class="cursor">█</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= TRACKS / WHAT WE DO ======= -->
+    <section class="section" id="tracks">
+      <div class="section-head reveal">
+        <p class="mono section-index">02 //</p>
+        <h2 class="section-title">WHAT WE DO</h2>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon mono">&gt;_</div>
+          <h3 class="card-title">Workshops</h3>
+          <p class="card-text">Hands-on sessions from zero to advanced: Linux, networking, web security, cryptography and more.</p>
+          <div class="card-glow" aria-hidden="true"></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon mono">{*}</div>
+          <h3 class="card-title">CTF Teams</h3>
+          <p class="card-text">We train and compete in Capture The Flag events — jeopardy, attack-defense, online and on-site.</p>
+          <div class="card-glow" aria-hidden="true"></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon mono">[R]</div>
+          <h3 class="card-title">Red / Blue Team</h3>
+          <p class="card-text">Attack simulations and defense drills. Learn both sides of the wire with real lab environments.</p>
+          <div class="card-glow" aria-hidden="true"></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon mono">~/</div>
+          <h3 class="card-title">Learning Paths</h3>
+          <p class="card-text">Structured roadmaps with mentors: from your first terminal command to your first CVE writeup.</p>
+          <div class="card-glow" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======= EVENTS ======= -->
+    <!-- PLACEHOLDER SECTION: wire this list to the backend events API later. Sample entries below are fake. -->
+    <section class="section" id="events">
+      <div class="section-head reveal">
+        <p class="mono section-index">03 //</p>
+        <h2 class="section-title">UPCOMING EVENTS</h2>
+      </div>
+      <div class="events">
+        <article class="event reveal">
+          <div class="event-date mono"><span class="event-day">DD</span><span class="event-month">MMM</span></div>
+          <div class="event-info">
+            <h3 class="event-title">Intro to Linux &amp; the Terminal</h3>
+            <p class="event-desc">First workshop of the season — bring your laptop, leave with a shell.</p>
+            <p class="mono event-meta"><span class="accent">location:</span> TBA · <span class="accent">time:</span> TBA</p>
+          </div>
+          <span class="event-badge mono">workshop</span>
+        </article>
+        <article class="event reveal">
+          <div class="event-date mono"><span class="event-day">DD</span><span class="event-month">MMM</span></div>
+          <div class="event-info">
+            <h3 class="event-title">Internal CTF — Qualifiers</h3>
+            <p class="event-desc">Jeopardy-style CTF for all levels. Teams of up to 3.</p>
+            <p class="mono event-meta"><span class="accent">location:</span> Online · <span class="accent">time:</span> TBA</p>
+          </div>
+          <span class="event-badge mono">ctf</span>
+        </article>
+        <article class="event reveal">
+          <div class="event-date mono"><span class="event-day">DD</span><span class="event-month">MMM</span></div>
+          <div class="event-info">
+            <h3 class="event-title">Blue Team Defense Night</h3>
+            <p class="event-desc">Detect, respond, and harden — a guided SOC-style drill.</p>
+            <p class="mono event-meta"><span class="accent">location:</span> TBA · <span class="accent">time:</span> TBA</p>
+          </div>
+          <span class="event-badge mono">drill</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======= TEAM ======= -->
+    <!-- PLACEHOLDER SECTION: replace names/roles/photos with the real board members -->
+    <section class="section" id="team">
+      <div class="section-head reveal">
+        <p class="mono section-index">04 //</p>
+        <h2 class="section-title">THE CREW</h2>
+      </div>
+      <div class="team-grid">
+        <article class="member reveal">
+          <div class="member-photo" data-initials="P1"></div>
+          <h3 class="member-name">Member Name</h3>
+          <p class="mono member-role">President</p>
+        </article>
+        <article class="member reveal">
+          <div class="member-photo" data-initials="P2"></div>
+          <h3 class="member-name">Member Name</h3>
+          <p class="mono member-role">Vice President</p>
+        </article>
+        <article class="member reveal">
+          <div class="member-photo" data-initials="P3"></div>
+          <h3 class="member-name">Member Name</h3>
+          <p class="mono member-role">Technical Lead</p>
+        </article>
+        <article class="member reveal">
+          <div class="member-photo" data-initials="P4"></div>
+          <h3 class="member-name">Member Name</h3>
+          <p class="mono member-role">Media &amp; PR</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======= JOIN CTA ======= -->
+    <section class="section join" id="join">
+      <div class="join-inner reveal">
+        <p class="mono join-tag">// recruitment status: <span class="accent">OPEN</span></p>
+        <h2 class="join-title">READY TO GET <span class="accent">ROOT</span>?</h2>
+        <p class="join-text">All Zewail City students are welcome — no experience needed, just curiosity. Join our Discord to get workshop announcements, CTF team signups and the learning-path roadmaps.</p>
+        <!-- PLACEHOLDER: put the real Discord invite URL in the href below -->
+        <a href="#" class="btn btn-primary btn-big" data-placeholder="discord-invite"><span class="mono">&gt;_</span> Join the Discord</a>
+        <form class="join-form" id="join-form">
+          <div>
+            <label for="join-name">name</label>
+            <input id="join-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="100" required />
+          </div>
+          <div>
+            <label for="join-email">university email</label>
+            <input id="join-email" name="email" type="email" placeholder="you@zewailcity.edu.eg" autocomplete="email" maxlength="254" required />
+          </div>
+          <div>
+            <label for="join-discord">discord username <span class="accent">(optional)</span></label>
+            <input id="join-discord" name="discord" type="text" placeholder="username" maxlength="100" />
+          </div>
+          <button type="submit" class="btn btn-primary mono">&gt;_ request an invite</button>
+        </form>
+        <p class="join-status mono" id="join-status" role="status" aria-live="polite"></p>
+        <p class="mono join-note">or reach us at <span class="accent" data-placeholder="contact-email">root.club@example.com</span></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.jpg" alt="ROOT Club logo" class="footer-logo" />
+        <p class="mono footer-line">ROOT Club — Zewail City<br/>cybersecurity, by students, for students</p>
+        <p class="mono footer-line"><span data-placeholder="contact-email">root.club@example.com</span></p>
+      </div>
+      <div class="footer-links mono">
+        <!-- PLACEHOLDER: real social links -->
+        <a href="#" data-placeholder="social">discord</a>
+        <a href="#" data-placeholder="social">instagram</a>
+        <a href="#" data-placeholder="social">linkedin</a>
+        <a href="#" data-placeholder="social">github</a>
+      </div>
+    </div>
+    <p class="mono footer-copy">© <span id="year"></span> ROOT Club | Zewail City — <span class="accent">rooted, not routed.</span></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/backend.js"></script>
+</body>
+</html>
