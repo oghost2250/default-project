@@ -7,10 +7,11 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 
-test('vercel config rewrites API routes to the Express function', () => {
+test('vercel config serves static files and rewrites API routes to the Express function', () => {
   const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
   assert.equal(config.version, 2);
-  assert.deepEqual(config.builds, [{ src: 'api/index.js', use: '@vercel/node' }]);
+  assert.equal(config.framework, null);
+  assert.equal(config.builds, undefined);
   assert.deepEqual(config.rewrites, [
     { source: '/api/(.*)', destination: '/api/index.js' }
   ]);
